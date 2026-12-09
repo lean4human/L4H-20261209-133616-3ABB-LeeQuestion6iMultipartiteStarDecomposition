@@ -24,6 +24,30 @@
           "value": "Lee 构造了最小边端点度数和为 \\(k^2-1\\) 的完全三部图反例，因此这一图类的充分整数阈值至少为 \\(k^2\\)。肯定回答将确定每个 \\(k\\ge4\\) 的精确阈值。"
         }
       },
+      "review": {
+        "boundary_cases": "The edgewise bound is vacuous on an edgeless graph, where the empty relation and zero coefficients give the empty decomposition. The bound includes equality, and the lower endpoint k = 4 is included.",
+        "correspondence": {
+          "conclusion": "A single orientation of all edges exists whose outdegree at each vertex is k times one natural number plus k + 1 times another. The two coefficients can vary independently with the vertex.",
+          "correspondence": "Orient each edge from its star center toward its leaf to obtain the Lean witnesses. Group each vertex’s outgoing edges by the multiplicities in the Lean witness to recover the paper’s edge partition.",
+          "definitions": "Definitions 2.1–2.3 on p. 2 give the graph class, stars, edge decomposition and adjacent degree sum. Lemma 3.1 on p. 3 characterizes the decomposition by an orientation and its vertex outdegrees.",
+          "hypotheses": "The target universally quantifies over finite simple graphs and natural k, and assumes 4 ≤ k, complete multipartiteness and the degree-sum bound on every adjacent pair in the original graph.",
+          "reviewer": "site-review-l-NwZyzyETukfvBingr0MOMOPvPOYI9cD2PAMSJsy0E",
+          "scope": "The frozen proposition is the affirmative sufficiency implication of Question 6(i). The multipartite sharpness obstruction is background. Questions 6(ii) and 6(iii) concern general graph thresholds and orientation characterization.",
+          "source_statement": "Juho Lee, arXiv:2611.24973v1, §6 Question (i), printed p. 12, asks whether the degree-sum bound k² guarantees a decomposition into the two allowed star sizes for every complete multipartite graph when k ≥ 4."
+        },
+        "dependencies": "Source correspondence uses Definitions 2.1–2.3 and both directions of Lemma 3.1. The target imports Mathlib. The proof citation uses the pinned TrureTuring theorem and its orientation equivalence.",
+        "domains": "Type u is arbitrary and Fintype gives finitely many vertices. SimpleGraph provides symmetric loopless adjacency. DecidableRel supplies degree computations for every finite classical graph. Natural k covers every integer at least four.",
+        "evidence": {
+          "audit_sha256": "ce70273088ed7649ba82bff0a6edc58e6dd93ea46ae9c9e47bc21a33c69d2731",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d3b0edd3965c1412a744b9f24d9a94ff10fbfbf336c546567deb3fa6951bbc37"
+        },
+        "nonvacuity": "For every k ≥ 4, the star K_{1,k²−1} is complete bipartite and every edge has degree sum k². Orienting from its center gives k−1 groups of k+1 edges, providing a nonempty instance at equality.",
+        "preparer": "site-publication-8e00a039443c10a6e025c1f6e09e815dd1c3ff9e",
+        "reviewer": "site-review-l-NwZyzyETukfvBingr0MOMOPvPOYI9cD2PAMSJsy0E",
+        "source_sha256": "9a9691d4a61416dbd2cbabe758c122a8703e9a13efc1fb607c630f93b787daea",
+        "target_digest": "1df726ddc51bbc2d09124cd3fd1aef98ef031deefeef240cb753b467b310ad07"
+      },
       "source": {
         "authors": [
           "Juho Lee"
@@ -34,7 +58,7 @@
         "revision": "8e00a039443c10a6e025c1f6e09e815dd1c3ff9e",
         "sha256": "9a9691d4a61416dbd2cbabe758c122a8703e9a13efc1fb607c630f93b787daea"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1df726ddc51bbc2d09124cd3fd1aef98ef031deefeef240cb753b467b310ad07"
     }
   }
