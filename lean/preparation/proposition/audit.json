@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain allows empty and singleton vertex sets. With no edges, the empty orientation satisfies the conclusion.",
+      "clause": "finite-simple-graphs",
+      "conclusion": "The orientation relation in the conclusion has this very vertex type as the type of both endpoints.",
+      "definitions": "Fintype gives a finite vertex set, and SimpleGraph supplies symmetric, irreflexive adjacency.",
+      "dependencies": "The opening paragraph of §2 fixes the paper’s convention that all graphs are finite and simple.",
+      "hypotheses": "DecidableRel G.Adj supplies the adjacency tests used to compute G.degree. Every finite simple graph in the paper admits classical decidable adjacency.",
+      "nonvacuity": "Finite types of arbitrary finite order are allowed, including the vertex sets of complete bipartite graphs with edges.",
+      "quantifiers": "The binder ranges over every vertex type in universe u with a Fintype instance and every simple graph on that type.",
+      "scope_and_credit": "This is Juho Lee’s ambient graph domain before the complete multipartite restriction of Question 6(i).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint k = 4 is included. Theorem 4.5 separately establishes the multipartite case k = 3.",
+      "clause": "star-size-parameter",
+      "conclusion": "In the consequent, k and k + 1 are the two multipliers for the corresponding star counts at each vertex.",
+      "definitions": "An allowed star has k or k + 1 edges, according to the size convention in Definition 2.1(iii).",
+      "dependencies": "The lower endpoint is in the final phrase of Question 6(i), and Definition 2.1(iii) gives the star size convention.",
+      "hypotheses": "The explicit guard 4 ≤ k covers the integer range from Question 6(i), since every such integer is represented in ℕ.",
+      "nonvacuity": "At k = 4 the graph K_{1,15} meets the bound with equality and splits into three five-edge stars.",
+      "quantifiers": "The parameter k is universally quantified, with one value of k shared by every edge and every vertex of each graph instance.",
+      "scope_and_credit": "The parameter range is that of Lee’s Question 6(i). Theorem 4.5 supplies the separate k = 3 background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A graph consisting of one independent part is edgeless. Two nonempty parts give a complete bipartite graph.",
+      "clause": "complete-multipartite",
+      "conclusion": "The conclusion orients all edges of the same complete multipartite graph on its original vertices.",
+      "definitions": "Independent parts with every possible edge between distinct parts are the property expressed by G.IsCompleteMultipartite.",
+      "dependencies": "Definition 2.1(ii) specifies the partition and the adjacency rule that G.IsCompleteMultipartite represents.",
+      "hypotheses": "Complete multipartiteness is a hypothesis of the implication alongside the lower bound on k and the bound on edge degree sums.",
+      "nonvacuity": "The graph K_{1,k²−1} has two independent parts and meets the edge degree-sum bound for every k ≥ 4.",
+      "quantifiers": "Every finite graph with the required complete multipartite property is included, with the part count and sizes unrestricted.",
+      "scope_and_credit": "The graph class belongs to Question 6(i). Question 6(ii) concerns the larger class of all finite simple graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edge with degree sum exactly k² qualifies. A nonedge imposes no degree-sum restriction.",
+      "clause": "edgewise-degree-sum",
+      "conclusion": "The lower bound is on the assumption side of the implication whose conclusion is the existence of a qualifying orientation.",
+      "definitions": "G.degree is the number of neighbors in the original graph. On graphs with edges, σ is the minimum of the edge endpoint degree sums.",
+      "dependencies": "Definition 2.3 explicitly equates σ(G) ≥ c with the endpoint degree-sum bound on every edge of a graph with edges.",
+      "hypotheses": "The bound requires k * k ≤ G.degree u + G.degree v. By symmetry, testing both orders is equivalent to the paper’s test once per edge.",
+      "nonvacuity": "Every edge of K_{1,k²−1} joins vertices whose degrees are k²−1 and one, so equality can hold in the hypothesis.",
+      "quantifiers": "The antecedent ranges over all ordered vertex pairs and applies the inequality to those for which G.Adj u v holds.",
+      "scope_and_credit": "Question 6(i) asks for sufficiency at this bound. Proposition 4.6 supplies Lee’s lower-bound example at k² − 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either size can occur zero times. At a vertex with outdegree zero there are no groups, and an edgeless graph has the empty family.",
+      "clause": "edge-partition-conclusion",
+      "conclusion": "Grouping outgoing edges by the two sizes gives stars whose edges partition the graph. Orienting each star from its center gives the converse.",
+      "definitions": "A decomposition is a family of edge-disjoint subgraphs covering all edges, each member being isomorphic to a star of one allowed size.",
+      "dependencies": "Definition 2.2 specifies edge coverage and disjointness, and the two directions of Lemma 3.1 give the orientation equivalence.",
+      "hypotheses": "The existence claim is conditional on k ≥ 4, complete multipartiteness and the edgewise degree-sum bound of Question 6(i).",
+      "nonvacuity": "For k = 4, the fifteen edges of K_{1,15} can be partitioned into three five-edge stars sharing their center.",
+      "quantifiers": "The paper seeks one decomposition for each qualifying graph and k. In Lean, one orientation is chosen before the vertex witnesses.",
+      "scope_and_credit": "The conclusion gives an affirmative answer to Lee’s Question 6(i) using his equivalent formulation in Lemma 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Loops and nonedges carry no arcs. The everywhere-false relation provides an orientation when there are no edges.",
+      "clause": "orientation-of-each-edge",
+      "conclusion": "Exactly one direction occurs for each edge, so every edge has a unique tail at which its star group is assigned.",
+      "definitions": "An arc from u to v specifies the direction u → v, and the first conjunct ensures its endpoints form an edge of G.",
+      "dependencies": "Lee’s Lemma 3.1 assigns a direction once per edge and uses its unique tail in the reverse conversion.",
+      "hypotheses": "The exclusivity equivalence is required on adjacent pairs. On a nonadjacent pair the adjacency rule rules out both directions.",
+      "nonvacuity": "The rules allow the center-to-leaf orientation of the qualifying graph K_{1,k²−1}, including when the bound is exact.",
+      "quantifiers": "One relation arc is chosen for the graph, and its adjacency and orientation rules apply to every ordered vertex pair.",
+      "scope_and_credit": "The two arc rules implement Lee’s orientation condition for the star partition in Question 6(i).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The score zero is represented by a = b = 0. Either of the two counts can be zero independently of the other.",
+      "clause": "vertex-outdegrees",
+      "conclusion": "The score equality allows the outgoing edges at v to form a groups of k edges and b groups of k + 1 edges.",
+      "definitions": "Nat.card of the subtype of w with arc v w counts outgoing neighbors, in bijection with outgoing edges because G is simple.",
+      "dependencies": "Equation (1) of Lemma 3.1 supplies the score formula, and the proof explains how to group outgoing edges at every vertex.",
+      "hypotheses": "The arc rules ensure that the subtype counts actual edges of G in their single chosen direction.",
+      "nonvacuity": "The qualifying graph K_{1,k²−1} has score (k+1)(k−1) at its center in the outward orientation and zero at its leaves.",
+      "quantifiers": "For each vertex v there exist natural a and b, chosen separately at that vertex after fixing the common orientation.",
+      "scope_and_credit": "Lee’s score criterion states the decomposition equivalence. The network-flow characterization is the separate Question 6(iii).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This covers both the empty vertex type and complete multipartite graphs with a single independent part.",
+      "clause": "edgeless-boundary",
+      "conclusion": "Choose the empty relation and both coefficients zero at each vertex. These witnesses give the empty decomposition.",
+      "definitions": "An edgeless graph has the empty arc relation and empty star family, with each outgoing-neighbor subtype having cardinality zero.",
+      "dependencies": "The sentence following Definition 2.3 sets aside graphs with no edges and assigns them the empty decomposition.",
+      "hypotheses": "The edgewise hypothesis is vacuously true for an edgeless graph, since no adjacent pair exists.",
+      "nonvacuity": "The graph K_{1,k²−1} shows that the hypotheses also have instances with edges and degree sums exactly k².",
+      "quantifiers": "The same universal graph and k quantifiers include every edgeless graph satisfying the graph-class and parameter conditions.",
+      "scope_and_credit": "The Lean edgewise form carries Lee’s edgeless convention into Question 6(i), with σ used as a minimum on graphs with edges.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d3b0edd3965c1412a744b9f24d9a94ff10fbfbf336c546567deb3fa6951bbc37",
+  "repository": "lean4human/L4H-20261209-133616-3ABB-LeeQuestion6iMultipartiteStarDecomposition",
+  "reviewer_operation": "site-review-l-NwZyzyETukfvBingr0MOMOPvPOYI9cD2PAMSJsy0E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 6(i) in arXiv:2611.24973v1 asks for sufficiency at k² for all finite simple complete multipartite graphs and integers k ≥ 4. The frozen README states all the hypotheses and the edge partition into stars of sizes k and k + 1. Definitions 2.1–2.3 justify the graph class, degree-sum condition and edgeless convention. Lemma 3.1 proves both conversions. Orient each star from center to leaves, and recover the stars by grouping outgoing edges with the two multiplicities. All original edges participate exactly once. The Lean target states this affirmative implication with the equivalent orientation conclusion. Proposition 4.6 and the separate questions in §6(ii) and §6(iii) are recorded as context.",
+  "source_digest": "9a9691d4a61416dbd2cbabe758c122a8703e9a13efc1fb607c630f93b787daea",
+  "target_id": "proposition"
+}
